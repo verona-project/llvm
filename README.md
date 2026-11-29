@@ -37,9 +37,16 @@ clang build/smoke.o -o build/smoke
 
 The smoke test's second output path must have a nonexistent parent directory;
 it checks object-emission error reporting before writing the valid first path.
-The archive is `build/libverona-llvm.a`. Source modules are the normal Verona
-consumption interface: add this repository's `src` directory and Base's `src`
-directory to module paths, and `(library "LLVM")` to native executable targets.
+The archive is `build/libverona-llvm.a`. Verona consumers can declare the
+binding as a package dependency and LLVM as a separate native dependency:
+
+```lisp
+(library llvm (link static))
+(native-library "LLVM" (link dynamic))
+```
+
+The package source and archive are resolved from the configured
+`VERONA_SOURCE_DIR/llvm/src` and `VERONA_LIBRARY_DIR/llvm` roots.
 
 Inside a Verona checkout, existing paths and manifests are unchanged:
 
