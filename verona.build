@@ -2,7 +2,14 @@
   verona-llvm
   (root llvm)
   (module-path "src")
-  (module-path "../base/src")
+  (library base (link static))
+  (optimize 2))
+
+(static-library
+  llvm
+  (root llvm)
+  (module-path "src")
+  (library base (link static))
   (optimize 2))
 
 (executable
@@ -10,6 +17,6 @@
   (root llvm.tests)
   (module-path "src")
   (module-path "tests")
-  (module-path "../base/src")
-  (library "LLVM")
+  (library base (link static))
+  (native-library "LLVM" (link dynamic))
   (optimize 2))
